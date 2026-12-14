@@ -10,7 +10,7 @@ body{font-family:Arial,Helvetica,sans-serif;color:#171717;margin:20px auto;max-w
 </head>
 <body>
 <h1>Actuele situatie blokrijden Westerscheldetunnel</h1>
-<p class="intro">Deze pagina toont de volgens planning geldende rijrichting maar houdt geen rekening met de actuele situatie zoals verkeershinder of calamiteiten.</p>
+<p class="intro">Deze pagina toont de volgens planning geldende rijrichting maar houdt geen rekening met de actuele situatie zoals verkeershinder of calamiteiten. Verifieer de actuele rijrichting altijd via het OCB.</p>
 <div id="panel" class="status"><div class="line"><span class="label">Actuele tijd:</span> <span class="value" id="clock">--:--:--</span></div><div id="message">Actuele situatie wordt bepaald...</div></div>
 <div class="tablewrap"><table><thead><tr><th>Borssele &rarr; Terneuzen<br><small>Noord &rarr; Zuid</small></th><th>Terneuzen &rarr; Borssele<br><small>Zuid &rarr; Noord</small></th></tr></thead><tbody id="schedule">
 <tr><td>23:30 – 00:20</td><td>00:30 – 01:20</td></tr>
@@ -26,7 +26,7 @@ body{font-family:Arial,Helvetica,sans-serif;color:#171717;margin:20px auto;max-w
 <tr><td>19:30 – 20:20</td><td>20:30 – 21:20</td></tr>
 <tr><td>21:30 – 22:20</td><td>22:30 – 23:20</td></tr>
 </tbody></table></div>
-<p class="note">Groen: actief tijdvak.<br>Oranje: eerstvolgende tijdvak tijdens een wisselmoment.<br>De weergave gebruikt de lokale tijd van het apparaat en wordt automatisch bijgewerkt.</p>
+<p class="note">Groen: actief tijdvak.<br>Oranje: eerstvolgende tijdvak, nu wisselmoment gaande.<br>De weergave gebruikt de lokale tijd van het apparaat en wordt automatisch bijgewerkt.</p>
 <script>
 (function(){
   var cells=document.querySelectorAll('#schedule td');
@@ -56,5 +56,6 @@ body{font-family:Arial,Helvetica,sans-serif;color:#171717;margin:20px auto;max-w
   update();setInterval(update,1000);
 })();
 </script>
+<p class="note">Aan deze pagina kunnen geen rechten worden ontleend. Bron bloktijden: <a href="https://www.werkaandetunnel.nl">www.werkaandetunnel.nl</a>.</p>
 </body>
 </html>
