@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head><meta name="MSRAI_Label_c3feb43e-95d4-42a1-ae97-85d136991a95_AI_Disclosure" content="Made with AI">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Actuele situatie blokrijden Westerscheldetunnel</title>
+<style>
+body{font-family:Arial,Helvetica,sans-serif;color:#171717;margin:20px auto;max-width:900px;padding:0 12px;background:#fff}h1{font-size:25px;margin-bottom:8px}.intro{font-size:14px;color:#555;line-height:1.5;margin:0 0 20px}.status{border:2px solid #22218c;border-radius:9px;padding:15px;margin-bottom:18px;line-height:1.6;background:#f7f7ff}.status.switch{border-color:#c62828;background:#fff0f0;color:#a31515}.status strong{font-size:18px}.tablewrap{overflow-x:auto}table{border-collapse:collapse;width:100%;table-layout:fixed}th{background:#22218c;color:#fff;text-align:left;padding:14px 12px;font-size:18px}td{border:1px solid #d5d5e3;padding:11px 12px;font-size:17px}tbody tr:nth-child(even) td{background:#f0f0f6}td.active{background:#b8f0c3!important;color:#06491b;font-weight:bold;outline:2px solid #16843a;outline-offset:-2px}td.next{background:#ffd18a!important;color:#713c00;font-weight:bold;outline:2px solid #df8500;outline-offset:-2px}.note{font-size:13px;color:#666}
+</style>
+</head>
+<body>
+<h1>Actuele situatie blokrijden Westerscheldetunnel</h1>
+<p class="intro">Deze pagina toont de op dit moment geldende rijrichting maar houdt geen rekening met de actuele situatie zoals verkeershinder of calamiteiten.</p>
+<div id="panel" class="status"><div>Actuele tijd: <b id="clock">--:--:--</b></div><div id="message">Actuele situatie wordt bepaald...</div></div>
+<div class="tablewrap"><table><thead><tr><th>Borssele &rarr; Terneuzen<br><small>Noord &rarr; Zuid</small></th><th>Terneuzen &rarr; Borssele<br><small>Zuid &rarr; Noord</small></th></tr></thead><tbody id="schedule">
+<tr><td>23:30 – 00:20</td><td>00:30 – 01:20</td></tr>
+<tr><td>01:30 – 02:20</td><td>02:30 – 03:20</td></tr>
+<tr><td>03:30 – 04:20</td><td>04:30 – 05:20</td></tr>
+<tr><td>05:30 – 06:20</td><td>06:30 – 07:20</td></tr>
+<tr><td>07:30 – 08:20</td><td>08:30 – 09:20</td></tr>
+<tr><td>09:30 – 10:20</td><td>10:30 – 11:20</td></tr>
+<tr><td>11:30 – 12:20</td><td>12:30 – 13:20</td></tr>
+<tr><td>13:30 – 14:20</td><td>14:30 – 15:20</td></tr>
+<tr><td>15:30 – 16:20</td><td>16:30 – 17:20</td></tr>
+<tr><td>17:30 – 18:20</td><td>18:30 – 19:20</td></tr>
+<tr><td>19:30 – 20:20</td><td>20:30 – 21:20</td></tr>
+<tr><td>21:30 – 22:20</td><td>22:30 – 23:20</td></tr>
+</tbody></table></div>
+<p class="note">Groen: actief tijdvak. Oranje: eerstvolgende tijdvak tijdens een wisselmoment. De weergave gebruikt de lokale tijd van het apparaat en wordt automatisch bijgewerkt.</p>
+<script>
+(function(){
+  var cells=document.querySelectorAll('#schedule td');
+  var panel=document.getElementById('panel');
+  var message=document.getElementById('message');
+  var clock=document.getElementById('clock');
+  var slots=[];
+  function minutes(s){var p=s.split(':');return Number(p[0])*60+Number(p[1]);}
+  function time(m){m=(m+1440)%1440;return ('0'+Math.floor(m/60)).slice(-2)+':'+('0'+m%60).slice(-2);}
+  for(var i=0;i<cells.length;i++){
+    var start=minutes(cells[i].textContent.trim().split(' ')[0]);
+    slots.push({start:start,cell:cells[i],direction:i%2===0?'Borssele → Terneuzen':'Terneuzen → Borssele'});
+  }
+  function update(){
+    var now=new Date(),minute=now.getHours()*60+now.getMinutes();
+    clock.textContent=now.toLocaleTimeString('nl-NL',{hour:'2-digit',minute:'2-digit',second:'2-digit'});
+    var active=null,next=null,smallest=1441;
+    for(var i=0;i<slots.length;i++){
+      var s=slots[i],elapsed=(minute-s.start+1440)%1440,wait=(s.start-minute+1440)%1440;
+      s.cell.className='';
+      if(elapsed<50)active=s;
+      if(wait<smallest){smallest=wait;next=s;}
+    }
+    if(active){panel.className='status';active.cell.className='active';message.innerHTML='<strong>Actief tijdvak: '+time(active.start)+' – '+time(active.start+50)+'</strong><br>Richting blokrijden: <strong>'+active.direction+'</strong>';}
+    else{panel.className='status switch';next.cell.className='next';message.innerHTML='<strong>Wisselmoment in het blokrijden</strong><br>Volgend tijdvak start om <strong>'+time(next.start)+'</strong> ('+time(next.start)+' – '+time(next.start+50)+')<br>Volgende richting: <strong>'+next.direction+'</strong>';}
+  }
+  update();setInterval(update,1000);
+})();
+</script>
+</body>
+</html>
