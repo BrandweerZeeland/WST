@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Actuele situatie blokrijden Westerscheldetunnel</title>
 <style>
-body{font-family:Arial,Helvetica,sans-serif;color:#171717;margin:20px auto;max-width:900px;padding:0 12px;background:#fff}h1{font-size:25px;margin-bottom:8px}.intro{font-size:14px;color:#555;line-height:1.5;margin:0 0 20px}.status{border:2px solid #22218c;border-radius:9px;padding:15px;margin-bottom:18px;line-height:1.6;background:#f7f7ff}.status.switch{border-color:#c62828;background:#fff0f0;color:#a31515}.status strong{font-size:18px}.tablewrap{overflow-x:auto}table{border-collapse:collapse;width:100%;table-layout:fixed}th{background:#22218c;color:#fff;text-align:left;padding:14px 12px;font-size:18px}td{border:1px solid #d5d5e3;padding:11px 12px;font-size:17px}tbody tr:nth-child(even) td{background:#f0f0f6}td.active{background:#b8f0c3!important;color:#06491b;font-weight:bold;outline:2px solid #16843a;outline-offset:-2px}td.next{background:#ffd18a!important;color:#713c00;font-weight:bold;outline:2px solid #df8500;outline-offset:-2px}.note{font-size:13px;color:#666}
+body{font-family:Arial,Helvetica,sans-serif;color:#171717;margin:20px auto;max-width:900px;padding:0 12px;background:#fff}h1{font-size:25px;margin-bottom:8px}.intro{font-size:14px;color:#555;line-height:1.5;margin:0 0 20px}.status{border:2px solid #22218c;border-radius:9px;padding:15px;margin-bottom:18px;line-height:1.6;background:#f7f7ff}.status.switch{border-color:#c62828;background:#fff0f0;color:#a31515}.status{font-size:16px}.status strong{font-size:inherit;font-weight:600}.status .label{display:inline-block;min-width:165px;font-weight:normal}.status .value{font-weight:600}.status .line{margin:3px 0}.tablewrap{overflow-x:auto}table{border-collapse:collapse;width:100%;table-layout:fixed}th{background:#22218c;color:#fff;text-align:left;padding:14px 12px;font-size:18px}td{border:1px solid #d5d5e3;padding:11px 12px;font-size:17px}tbody tr:nth-child(even) td{background:#f0f0f6}td.active{background:#b8f0c3!important;color:#06491b;font-weight:bold;outline:2px solid #16843a;outline-offset:-2px}td.next{background:#ffd18a!important;color:#713c00;font-weight:bold;outline:2px solid #df8500;outline-offset:-2px}.note{font-size:13px;color:#666}
 </style>
 </head>
 <body>
 <h1>Actuele situatie blokrijden Westerscheldetunnel</h1>
-<p class="intro">Deze pagina toont de op dit moment geldende rijrichting maar houdt geen rekening met de actuele situatie zoals verkeershinder of calamiteiten.</p>
-<div id="panel" class="status"><div>Actuele tijd: <b id="clock">--:--:--</b></div><div id="message">Actuele situatie wordt bepaald...</div></div>
+<p class="intro">Deze pagina toont de volgens planning geldende rijrichting maar houdt geen rekening met de actuele situatie zoals verkeershinder of calamiteiten.</p>
+<div id="panel" class="status"><div class="line"><span class="label">Actuele tijd:</span> <span class="value" id="clock">--:--:--</span></div><div id="message">Actuele situatie wordt bepaald...</div></div>
 <div class="tablewrap"><table><thead><tr><th>Borssele &rarr; Terneuzen<br><small>Noord &rarr; Zuid</small></th><th>Terneuzen &rarr; Borssele<br><small>Zuid &rarr; Noord</small></th></tr></thead><tbody id="schedule">
 <tr><td>23:30 – 00:20</td><td>00:30 – 01:20</td></tr>
 <tr><td>01:30 – 02:20</td><td>02:30 – 03:20</td></tr>
@@ -26,7 +26,7 @@ body{font-family:Arial,Helvetica,sans-serif;color:#171717;margin:20px auto;max-w
 <tr><td>19:30 – 20:20</td><td>20:30 – 21:20</td></tr>
 <tr><td>21:30 – 22:20</td><td>22:30 – 23:20</td></tr>
 </tbody></table></div>
-<p class="note">Groen: actief tijdvak. Oranje: eerstvolgende tijdvak tijdens een wisselmoment. De weergave gebruikt de lokale tijd van het apparaat en wordt automatisch bijgewerkt.</p>
+<p class="note">Groen: actief tijdvak.<br>Oranje: eerstvolgende tijdvak tijdens een wisselmoment.<br>De weergave gebruikt de lokale tijd van het apparaat en wordt automatisch bijgewerkt.</p>
 <script>
 (function(){
   var cells=document.querySelectorAll('#schedule td');
@@ -50,8 +50,8 @@ body{font-family:Arial,Helvetica,sans-serif;color:#171717;margin:20px auto;max-w
       if(elapsed<50)active=s;
       if(wait<smallest){smallest=wait;next=s;}
     }
-    if(active){panel.className='status';active.cell.className='active';message.innerHTML='<strong>Actief tijdvak: '+time(active.start)+' – '+time(active.start+50)+'</strong><br>Richting blokrijden: <strong>'+active.direction+'</strong>';}
-    else{panel.className='status switch';next.cell.className='next';message.innerHTML='<strong>Wisselmoment in het blokrijden</strong><br>Volgend tijdvak start om <strong>'+time(next.start)+'</strong> ('+time(next.start)+' – '+time(next.start+50)+')<br>Volgende richting: <strong>'+next.direction+'</strong>';}
+    if(active){panel.className='status';active.cell.className='active';message.innerHTML='<div class="line"><span class="label">Actief tijdvak:</span> <span class="value">'+time(active.start)+' – '+time(active.start+50)+'</span></div><div class="line"><span class="label">Richting blokrijden:</span> <span class="value">'+active.direction+'</span></div>';}
+    else{panel.className='status switch';next.cell.className='next';message.innerHTML='<div class="line"><span class="label">Situatie:</span> <span class="value">Wisselmoment in het blokrijden</span></div><div class="line"><span class="label">Volgend tijdvak:</span> <span class="value">'+time(next.start)+' – '+time(next.start+50)+'</span></div><div class="line"><span class="label">Volgende richting:</span> <span class="value">'+next.direction+'</span></div>';}
   }
   update();setInterval(update,1000);
 })();
